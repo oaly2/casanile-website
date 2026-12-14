@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&display=swap">
   <link rel="preload" as="image" href="assets/img/zamalek-living-wide.jpg" imagesrcset="assets/img/zamalek-living-wide-720.jpg 720w, assets/img/zamalek-living-wide.jpg 1200w" imagesizes="(min-width: 900px) 58vw, 100vw">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <script>document.documentElement.classList.add("js");</script>
 
   <script type="application/ld+json">
@@ -150,13 +150,14 @@
             <p class="eyebrow reveal">Our work</p>
             <h2 class="display reveal" id="work-title">The Zamalek apartment</h2>
           </div>
-          <div class="work-meta reveal">
-            <p class="work-stat"><strong>$250+</strong><span>a night on Airbnb</span></p>
-            <p>Designed, finished and now managed by CasaNile.</p>
-            <p class="work-meta__tags"><span>Zamalek, Cairo</span><span>Design, finishing &amp; management</span></p>
-            <a class="link-arrow work-airbnb" href="https://www.airbnb.com/users/show/704121629" target="_blank" rel="noopener noreferrer">See it on Airbnb</a>
-          </div>
+          <p class="work-meta reveal">Designed, finished and managed by CasaNile.</p>
         </header>
+
+        <dl class="work-facts reveal">
+          <div class="work-facts__lead"><dt>Nightly rate on Airbnb</dt><dd>$250+</dd></div>
+          <div><dt>Location</dt><dd>Zamalek, Cairo</dd></div>
+          <div><dt>Scope</dt><dd>Design, finishing &amp; management</dd></div>
+        </dl>
 
         <ul class="gallery" aria-label="Photographs of the Zamalek apartment. Select a photograph to view it larger.">
           <li class="g g--wide reveal">
@@ -323,7 +324,7 @@
 
           <h3 class="phase reveal">Earn</h3>
           <ol class="steps" start="9">
-            <li class="step reveal"><span class="step__num">09</span><div><h4>Management <span class="tag">Optional</span></h4><p>Listed, priced and cared for from the first booking.</p></div><span class="step__time">From handover</span></li>
+            <li class="step reveal"><span class="step__num">09</span><div><h4>Management</h4><p>Listed, priced and cared for from the first booking.</p></div><span class="step__time">From handover</span></li>
           </ol>
           <p class="process-note reveal">Typical timings. Core-and-shell apartments take longer.</p>
         </div>
@@ -528,6 +529,6 @@
     <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photograph">&rarr;</button>
   </dialog>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>
