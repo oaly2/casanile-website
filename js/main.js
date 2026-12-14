@@ -105,13 +105,17 @@
       lbCap.textContent = (cap ? cap.textContent : "") + "  ·  " + (current + 1) + " / " + items.length;
     }
 
+    function openAt(i, from) {
+      opener = from;
+      show(i);
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    }
     items.forEach(function (btn, i) {
-      btn.addEventListener("click", function () {
-        opener = btn;
-        show(i);
-        dialog.showModal();
-        document.body.style.overflow = "hidden";
-      });
+      btn.addEventListener("click", function () { openAt(i, btn); });
+    });
+    document.querySelectorAll("[data-gallery-open]").forEach(function (b) {
+      b.addEventListener("click", function () { openAt(0, b); });
     });
 
     dialog.querySelector(".lightbox__close").addEventListener("click", function () { dialog.close(); });
@@ -129,6 +133,21 @@
       document.body.style.overflow = "";
       if (opener) opener.focus();
     });
+  }
+
+  /* ---------- Mobile contact bar: show after the hero, hide at contact/footer ---------- */
+  var bar = document.querySelector(".mobile-cta");
+  var hero = document.querySelector(".hero");
+  var contactEls = [document.getElementById("contact"), document.querySelector(".site-footer")];
+  if (bar && hero && "IntersectionObserver" in window) {
+    var pastHero = false, atContact = false, seen = new Set();
+    var update = function () { bar.classList.toggle("is-visible", pastHero && !atContact); };
+    new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting; update(); }).observe(hero);
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+      atContact = seen.size > 0; update();
+    });
+    contactEls.forEach(function (el) { if (el) co.observe(el); });
   }
 
   /* ---------- Footer year ---------- */
