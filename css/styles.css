@@ -244,7 +244,7 @@ section[id], main { scroll-margin-top: calc(var(--header-h) - 1px); }
 .hero-title {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(3rem, 5.6vw, 5.6rem);
+  font-size: clamp(3rem, 5.6vw, 5rem);
   line-height: 0.98;
   letter-spacing: -0.02em;
   margin-bottom: 2rem;
