@@ -223,7 +223,8 @@ section[id], main { scroll-margin-top: calc(var(--header-h) - 1px); }
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 8vw, 2.4rem); line-height: 1.2;
 }
-.mobile-menu__foot { display: grid; gap: 1.25rem; padding-top: 2rem; }
+.mobile-menu__foot { display: grid; gap: 0.75rem; padding-top: 2rem; }
+.mobile-menu__foot .social-icons { margin-top: 0.75rem; }
 .mobile-menu__foot .btn { width: 100%; }
 
 /* ==========================================================================
