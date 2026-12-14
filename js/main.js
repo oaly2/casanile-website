@@ -154,3 +154,13 @@
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* WhatsApp: the number is assembled only when a button is tapped, so it never appears in the page text */
+document.querySelectorAll("[data-wa]").forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    var n = ["7137", "3006", "5669"].join("").split("").reverse().join("");
+    var msg = encodeURIComponent("Hello CasaNile, I'd like to ask about my apartment.");
+    window.open("https://wa.me/" + n + "?text=" + msg, "_blank", "noopener");
+  });
+});
